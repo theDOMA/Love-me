@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Kitten Love | Realistic Kitty</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select:none;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    padding:20px;
+    font-family:'Segoe UI', 'Cairo', system-ui, -apple-system, sans-serif;
+    background:
+    radial-gradient(circle at top,#312e81 0%,#12091f 35%,#050510 100%);
+    position:relative;
+}
+
+/* BACKGROUND ANIMATIONS */
+.dark-bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(168,85,247,.15), transparent 30%),
+    radial-gradient(circle at 80% 40%, rgba(59,130,246,.15), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(236,72,153,.08), transparent 40%);
+}
+
+.shadow-orb{
+    position:absolute;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(168,85,247,.35), rgba(59,130,246,.12), transparent);
+    filter:blur(12px);
+    animation:floatOrb 18s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrb{
+    0%{ transform:translateY(0px) scale(1); opacity:.4; }
+    100%{ transform:translateY(-80px) scale(1.4); opacity:.8; }
+}
+
+.twinkle{
+    position:absolute;
+    border-radius:50%;
+    background:#c084fc;
+    box-shadow:0 0 12px #a855f7;
+    animation:twinkleAnim 2s infinite alternate;
+}
+
+@keyframes twinkleAnim{
+    0%{ opacity:.2; transform:scale(1); }
+    100%{ opacity:.9; transform:scale(1.6); }
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:100%;
+    max-width:950px;
+    position:relative;
+    z-index:2;
+}
+
+/* CARD */
+.card{
+    position:relative;
+    background:rgba(10,12,28,.82);
+    backdrop-filter:blur(22px);
+    border-radius:48px;
+    padding:80px 30px 55px;
+    text-align:center;
+    border:1px solid rgba(168,85,247,.45);
+    box-shadow:0 30px 60px rgba(0,0,0,.6), 0 0 30px rgba(168,85,247,.18);
+    animation:pulseCard 3s infinite alternate;
+}
+
+@keyframes pulseCard{
+    0%{ border-color:rgba(168,85,247,.3); box-shadow:0 0 18px rgba(168,85,247,.2); }
+    100%{ border-color:rgba(59,130,246,.55); box-shadow:0 0 40px rgba(59,130,246,.25); }
+}
+
+/* ---- IMPROVED REALISTIC KITTEN SECTION ---- */
+.corner-kitten{
+    position:absolute;
+    top:-55px;
+    left:20px;
+    z-index:20;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,0.4));
+}
+
+/* Realistic Kitten Container */
+.realistic-kitty{
+    position:relative;
+    width:115px;
+    height:115px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    animation:kittenFloat 3s infinite ease-in-out;
+}
+
+.kitty-svg{
+    width:100%;
+    height:100%;
+    display:block;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+}
+
+/* animated ears twitch */
+.ear-inner{
+    transform-origin: center;
+    animation: earTwitch 3.5s infinite ease-in-out;
+}
+
+@keyframes earTwitch{
+    0%, 90%, 100%{ transform: scale(1); }
+    95%{ transform: scale(0.97) rotate(-1deg); }
+}
+
+.kitty-eye{
+    transition: all 0.1s ease;
+}
+
+/* blink animation */
+@keyframes blinkEye{
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.08); }
+}
+
+.blink{
+    animation: blinkEye 2.8s infinite;
+}
+
+/* whiskers subtle movement */
+.whisker{
+    transition: d 0.2s;
+}
+
+.kitty-nose{
+    transition: transform 0.1s;
+}
+
+@keyframes kittenFloat{
+    0%{ transform:translateY(0px) rotate(-1deg); }
+    50%{ transform:translateY(-6px) rotate(1.5deg); }
+    100%{ transform:translateY(0px) rotate(-1deg); }
+}
+
+/* cat whisper bubble */
+.cat-whisper{
+    margin-top:12px;
+    background:rgba(25,20,35,0.95);
+    backdrop-filter:blur(12px);
+    color:#ffe6f0;
+    padding:6px 16px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:500;
+    opacity:0;
+    transition:opacity 0.2s;
+    border:1px solid rgba(255,200,210,.4);
+    box-shadow:0 6px 14px rgba(0,0,0,0.3);
+    white-space:nowrap;
+    letter-spacing:0.3px;
+    font-family:'Segoe UI', 'Cairo', monospace;
+}
+
+.cat-shake{
+    animation:tinyShake 0.16s infinite;
+}
+
+@keyframes tinyShake{
+    0%{ transform:translate(0,0); }
+    25%{ transform:translate(-2px,1px); }
+    75%{ transform:translate(2px,-1px); }
+    100%{ transform:translate(0,0); }
+}
+
+/* TEXT STYLES */
+.title-ar{
+    font-size:3rem;
+    font-weight:800;
+    background:linear-gradient(135deg,#f5d0fe,#c084fc,#60a5fa);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+.title-en{
+    margin-top:10px;
+    font-size:2rem;
+    color:#ddd6fe;
+    font-weight:500;
+}
+
+/* BUTTONS */
+.buttons{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+    min-height:180px;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+    padding:18px 34px;
+    border-radius:999px;
+    font-size:1.5rem;
+    font-weight:bold;
+    color:white;
+    transition: transform 0.12s, box-shadow 0.2s;
+    min-width:180px;
+    box-shadow:0 15px 30px rgba(0,0,0,.4);
+}
+
+.btn:active{
+    transform:scale(.95);
+}
+
+.yes-btn{
+    background:linear-gradient(145deg,#06b6d4,#2563eb);
+    border-bottom:5px solid #1d4ed8;
+}
+
+.no-btn{
+    background:linear-gradient(145deg,#ec4899,#9333ea);
+    border-bottom:5px solid #7e22ce;
+}
+
+/* RESULT PAGE */
+.result{
+    position:relative;
+    background:rgba(5,5,15,.92);
+    backdrop-filter:blur(10px);
+    border-radius:48px;
+    padding:60px 30px;
+    text-align:center;
+    border:1px solid rgba(192,132,252,.5);
+    animation:resultShow .4s ease;
+    overflow:hidden;
+}
+
+@keyframes resultShow{
+    0%{ opacity:0; transform:scale(.7); }
+    100%{ opacity:1; transform:scale(1); }
+}
+
+.result h2{
+    font-size:3rem;
+    background:linear-gradient(135deg,#f9a8d4,#c084fc,#60a5fa);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.result-text{
+    margin-top:20px;
+    font-size:1.7rem;
+    color:#eee;
+}
+
+.heart{
+    font-size:4rem;
+    animation:heartBeat .8s infinite alternate;
+}
+
+@keyframes heartBeat{
+    0%{ transform:scale(1); }
+    100%{ transform:scale(1.2); }
+}
+
+.reset-btn{
+    margin-top:35px;
+    border:none;
+    background:linear-gradient(145deg,#8b5cf6,#6366f1);
+    color:white;
+    padding:15px 30px;
+    border-radius:999px;
+    font-size:1.1rem;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+    transition: 0.1s;
+}
+
+.reset-btn:active{
+    transform:scale(0.96);
+}
+
+.hidden{
+    display:none;
+}
+
+.spark{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#c084fc;
+    animation:sparkAnim 1s forwards;
+    pointer-events: none;
+}
+
+@keyframes sparkAnim{
+    0%{ transform:scale(0); opacity:1; }
+    100%{ transform:scale(25); opacity:0; }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .title-ar{ font-size:2rem; }
+    .title-en{ font-size:1.2rem; }
+    .btn{ min-width:120px; font-size:1rem; padding:12px 20px; }
+    .realistic-kitty{ width:85px; height:85px; }
+    .corner-kitten{ top:-45px; left:12px; }
+    .cat-whisper{ font-size:10px; white-space:nowrap; }
+    .result h2{ font-size:2rem; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="dark-bg" id="darkBg"></div>
+
+<div class="container">
+    <!-- QUESTION PAGE -->
+    <div id="questionPage">
+        <div class="card">
+            <!-- ENHANCED REALISTIC KITTEN (SVG) -->
+            <div class="corner-kitten" id="catBox">
+                <div class="realistic-kitty" id="catFace">
+                    <svg class="kitty-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Main face shape (fluffy cheeks) -->
+                        <ellipse cx="60" cy="72" rx="36" ry="32" fill="#E8C9A0" stroke="#B97F48" stroke-width="1.5"/>
+                        <!-- Fluffy cheeks extra -->
+                        <path d="M27 70 Q20 78 28 85 Q33 90 40 84" fill="#D9B382" stroke="#A76F3E" stroke-width="1"/>
+                        <path d="M93 70 Q100 78 92 85 Q87 90 80 84" fill="#D9B382" stroke="#A76F3E" stroke-width="1"/>
+                        <!-- lighter chin -->
+                        <ellipse cx="60" cy="86" rx="18" ry="10" fill="#F5E2C1" stroke="#C28B56" stroke-width="1"/>
+                        
+                        <!-- Ears -->
+                        <path d="M30 42 L18 15 L42 32 Z" fill="#C99264" stroke="#9B5E2E" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M90 42 L102 15 L78 32 Z" fill="#C99264" stroke="#9B5E2E" stroke-width="1.5" stroke-linejoin="round"/>
+                        <!-- Inner ears (pinkish) -->
+                        <path d="M31 41 L22 21 L40 34 Z" fill="#F7C6B0" stroke="none"/>
+                        <path d="M89 41 L98 21 L80 34 Z" fill="#F7C6B0" stroke="none"/>
+                        
+                        <!-- Eyes (realistic gradient) -->
+                        <ellipse cx="45" cy="65" rx="8" ry="10" fill="#2C2F36"/>
+                        <ellipse cx="45" cy="65" rx="6" ry="8.5" fill="#5C7A3C"/>
+                        <ellipse cx="45" cy="65" rx="3.5" ry="7" fill="#1F1A15"/>
+                        <circle cx="48" cy="61" r="2.2" fill="white" opacity="0.9"/>
+                        <circle cx="43" cy="68" r="1.2" fill="white" opacity="0.4"/>
+                        
+                        <ellipse cx="75" cy="65" rx="8" ry="10" fill="#2C2F36"/>
+                        <ellipse cx="75" cy="65" rx="6" ry="8.5" fill="#5C7A3C"/>
+                        <ellipse cx="75" cy="65" rx="3.5" ry="7" fill="#1F1A15"/>
+                        <circle cx="78" cy="61" r="2.2" fill="white" opacity="0.9"/>
+                        <circle cx="73" cy="68" r="1.2" fill="white" opacity="0.4"/>
+                        
+                        <!-- Nose (pink triangle) -->
+                        <path d="M58 77 L62 77 L60 80.5 Z" fill="#F4818F" stroke="#C95C6A" stroke-width="0.8"/>
+                        <!-- Mouth -->
+                        <path d="M55 84 Q60 89 65 84" stroke="#A15539" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        <path d="M60 80.5 L60 87" stroke="#A15539" stroke-width="1.5" stroke-linecap="round"/>
+                        
+                        <!-- Whiskers left -->
+                        <path d="M28 68 L8 64" stroke="#C28B56" stroke-width="1.8" stroke-linecap="round" class="whisker"/>
+                        <path d="M27 72 L6 74" stroke="#C28B56" stroke-width="1.8" stroke-linecap="round" class="whisker"/>
+                        <path d="M29 76 L10 82" stroke="#C28B56" stroke-width="1.8" stroke-linecap="round" class="whisker"/>
+                        <!-- Whiskers right -->
+                        <path d="M92 68 L112 64" stroke="#C28B56" stroke-width="1.8" stroke-linecap="round" class="whisker"/>
+                        <path d="M93 72 L114 74" stroke="#C28B56" stroke-width="1.8" stroke-linecap="round" class="whisker"/>
+                        <path d="M91 76 L110 82" stroke="#C28B56" stroke-width="1.8" stroke-linecap="round" class="whisker"/>
+                        
+                        <!-- Tiny forehead stripes -->
+                        <path d="M53 47 Q60 43 67 47" stroke="#BB7E48" stroke-width="2" fill="none" opacity="0.7"/>
+                        <path d="M56 51 Q60 48 64 51" stroke="#BB7E48" stroke-width="1.8" fill="none" opacity="0.7"/>
+                        
+                        <!-- blush marks -->
+                        <ellipse cx="32" cy="75" rx="5" ry="3.5" fill="#F7A1B5" opacity="0.5"/>
+                        <ellipse cx="88" cy="75" rx="5" ry="3.5" fill="#F7A1B5" opacity="0.5"/>
+                    </svg>
+                </div>
+                <div class="cat-whisper" id="catText">
+                    🐾 meow?
+                </div>
+            </div>
+
+            <div class="title-ar">
+                💜 هل تحبني؟ 💜
+            </div>
+            <div class="title-en">
+                Do you love me?
+            </div>
+
+            <div class="buttons">
+                <button class="btn yes-btn" id="yesBtn">
+                    ✅ نعم
+                </button>
+                <button class="btn no-btn" id="noBtn">
+                    ❌ لا
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT PAGE -->
+    <div id="resultPage" class="hidden">
+        <div class="result" id="resultCard">
+            <div class="heart">
+                💜🐱💜
+            </div>
+            <h2>
+                كنت أعلم ذلك ✨
+            </h2>
+            <div class="result-text">
+                🐱 كنت أعلم أنك تحبني 🐱
+            </div>
+            <button class="reset-btn" id="resetBtn">
+                🔄 إعادة اللعب
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ELEMENTS */
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const questionPage = document.getElementById("questionPage");
+const resultPage = document.getElementById("resultPage");
+const resultCard = document.getElementById("resultCard");
+const catContainer = document.getElementById("catBox");
+const catTextDiv = document.getElementById("catText");
+const resetBtn = document.getElementById("resetBtn");
+
+/* COUNT for NO button: will disappear after 4 clicks (maximum 4) */
+let noCount = 0;
+const MAX_NO_CLICKS = 4;   // بعد 4 ضغطات يختفي زر "لا"
+
+/* Enhanced cat reaction messages with more kitten personality */
+const noMessages = [
+    "🐾 مياو ... اضغط نعم من فضلك",
+    "🥺 قلبي صغير، اختر نعم",
+    "🐱 أنا قط لطيف، أحب نعم",
+    "💜 لا تكن قاسياً ... اضغط نعم",
+    "😿 آخر فرصة! أحبك 💕"
+];
+
+/* Function to update kitten face expression with subtle eye change + ear effects */
+function setKittenExpression(sadMode = false) {
+    const svgElem = document.querySelector("#catFace svg");
+    if (!svgElem) return;
+    const leftEye = svgElem.querySelectorAll("ellipse")[4];  // left eye dark part approximate
+    const rightEye = svgElem.querySelectorAll("ellipse")[9];
+    const mouthPath = svgElem.querySelector("path[d='M55 84 Q60 89 65 84']");
+    const blush = svgElem.querySelectorAll("ellipse[fill='#F7A1B5']");
+    if (sadMode) {
+        // sad curved mouth
+        if (mouthPath) mouthPath.setAttribute("d", "M55 86 Q60 80 65 86");
+        // slightly squint eyes
+        if (leftEye) leftEye.setAttribute("ry", "6");
+        if (rightEye) rightEye.setAttribute("ry", "6");
+        blush.forEach(b => b.setAttribute("fill", "#E08E9E"));
+    } else {
+        // happy normal mouth
+        if (mouthPath) mouthPath.setAttribute("d", "M55 84 Q60 89 65 84");
+        if (leftEye) leftEye.setAttribute("ry", "10");
+        if (rightEye) rightEye.setAttribute("ry", "10");
+        blush.forEach(b => b.setAttribute("fill", "#F7A1B5"));
+    }
+}
+
+/* Kitten reaction with realistic animations */
+function catReaction() {
+    // add shake animation to cat container
+    catContainer.classList.add("cat-shake");
+    // sad expression temporary
+    setKittenExpression(true);
+    
+    // show message bubble
+    catTextDiv.style.opacity = "1";
+    const randomMsg = noMessages[Math.min(noCount-1, noMessages.length-1)] || noMessages[0];
+    catTextDiv.innerHTML = randomMsg;
+    
+    // special effect: tiny heartbreak or paw vibration
+    setTimeout(() => {
+        catContainer.classList.remove("cat-shake");
+        setKittenExpression(false);
+        catTextDiv.style.opacity = "0";
+    }, 700);
+}
+
+/* Update buttons: scale Yes button as noCount increases, No button shrinks and disappears after MAX_NO_CLICKS */
+function updateButtons() {
+    let noScale = Math.max(0, 1 - (noCount * 0.23));
+    let yesScale = 1 + (noCount * 0.2);
+    if (yesScale > 2.4) yesScale = 2.4;
+    
+    // No button disappear after exactly 4 clicks
+    if (noCount >= MAX_NO_CLICKS) {
+        noBtn.style.display = "none";
+    } else {
+        noBtn.style.display = "inline-block";
+        noBtn.style.transform = `scale(${noScale})`;
+        noBtn.style.opacity = noScale;
+        if (noScale <= 0.12) noBtn.style.display = "none";
+    }
+    
+    // Yes button grows
+    yesBtn.style.transform = `scale(${yesScale})`;
+    if (yesScale >= 1.5) {
+        yesBtn.style.boxShadow = "0 0 35px rgba(59,130,246,.8), 0 0 12px rgba(96,165,250,0.6)";
+    } else {
+        yesBtn.style.boxShadow = "0 15px 30px rgba(0,0,0,.4)";
+    }
+    
+    // additional shaking effect when noCount close to limit
+    if (noCount === MAX_NO_CLICKS - 1) {
+        // last chance warning
+        catTextDiv.style.opacity = "1";
+        catTextDiv.innerHTML = "😿 اضغط نعم رجاءً! 💜";
+        setTimeout(() => {
+            if (catTextDiv.style.opacity !== "0") catTextDiv.style.opacity = "0";
+        }, 900);
+    }
+}
+
+/* NO BUTTON event - limit 4 clicks */
+noBtn.addEventListener("click", () => {
+    if (noCount >= MAX_NO_CLICKS) return;  // already disabled
+    
+    noCount++;
+    updateButtons();
+    
+    // Special case: if after increment we reached exactly max, we might show dramatic reaction
+    if (noCount === MAX_NO_CLICKS) {
+        // last no click: kitten gets ultra dramatic, show message then we hide no button completely
+        catReaction();
+        // Force hide no button immediately after reaction
+        setTimeout(() => {
+            noBtn.style.display = "none";
+        }, 200);
+    } else {
+        catReaction();
+    }
+    
+    // If noCount already reached max, then also ensure display none
+    if (noCount >= MAX_NO_CLICKS) {
+        noBtn.style.display = "none";
+    }
+});
+
+/* YES BUTTON: show result with sparkles, happy ending */
+yesBtn.addEventListener("click", () => {
+    // before transition, make kitten super happy animation
+    const svgElem = document.querySelector("#catFace svg");
+    if (svgElem) {
+        setKittenExpression(false);
+        // extra blink happy effect
+        const eyes = svgElem.querySelectorAll("ellipse"); 
+        eyes.forEach(e => {
+            if (e.getAttribute("fill") === "#2C2F36") {
+                e.style.transformOrigin = "center";
+                e.style.animation = "blinkEye 0.4s 2";
+            }
+        });
+        // heart emoji pop
+        const heartPop = document.createElement("div");
+        heartPop.innerText = "💖";
+        heartPop.style.position = "absolute";
+        heartPop.style.fontSize = "40px";
+        heartPop.style.left = "50%";
+        heartPop.style.top = "30%";
+        heartPop.style.pointerEvents = "none";
+        heartPop.style.zIndex = "999";
+        heartPop.style.animation = "heartBeat 0.5s forwards";
+        catContainer.appendChild(heartPop);
+        setTimeout(() => heartPop.remove(), 600);
+    }
+    
+    // show result page
+    questionPage.classList.add("hidden");
+    resultPage.classList.remove("hidden");
+    
+    // generate sparkles
+    for(let i = 0; i < 50; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        spark.style.left = Math.random() * 100 + "%";
+        spark.style.top = Math.random() * 100 + "%";
+        spark.style.width = Math.random() * 12 + 4 + "px";
+        spark.style.height = spark.style.width;
+        spark.style.background = `hsl(${Math.random() * 40 + 280}, 80%, 70%)`;
+        resultCard.appendChild(spark);
+        setTimeout(() => spark.remove(), 1000);
+    }
+});
+
+/* RESET everything */
+resetBtn.addEventListener("click", () => {
+    noCount = 0;
+    noBtn.style.display = "inline-block";
+    noBtn.style.transform = "scale(1)";
+    noBtn.style.opacity = "1";
+    yesBtn.style.transform = "scale(1)";
+    yesBtn.style.boxShadow = "0 15px 30px rgba(0,0,0,.4)";
+    questionPage.classList.remove("hidden");
+    resultPage.classList.add("hidden");
+    
+    // reset kitten expression to happy normal
+    setKittenExpression(false);
+    catTextDiv.style.opacity = "0";
+    catTextDiv.innerHTML = "...";
+    catContainer.classList.remove("cat-shake");
+    
+    // Re-add any possible style issues
+    const svgElem = document.querySelector("#catFace svg");
+    if (svgElem) {
+        const mouthPath = svgElem.querySelector("path[d='M55 84 Q60 89 65 84']");
+        if (mouthPath) mouthPath.setAttribute("d", "M55 84 Q60 89 65 84");
+        const leftEye = svgElem.querySelectorAll("ellipse")[4];
+        const rightEye = svgElem.querySelectorAll("ellipse")[9];
+        if (leftEye) leftEye.setAttribute("ry", "10");
+        if (rightEye) rightEye.setAttribute("ry", "10");
+    }
+});
+
+/* BACKGROUND: create floating orbs + twinkles */
+function buildBackground() {
+    const bg = document.getElementById("darkBg");
+    // clear any existing children to avoid duplicate
+    while(bg.firstChild) bg.removeChild(bg.firstChild);
+    for(let i = 0; i < 30; i++) {
+        const orb = document.createElement("div");
+        orb.className = "shadow-orb";
+        orb.style.width = Math.random() * 220 + 60 + "px";
+        orb.style.height = orb.style.width;
+        orb.style.left = Math.random() * 100 + "%";
+        orb.style.top = Math.random() * 100 + "%";
+        orb.style.animationDelay = Math.random() * 8 + "s";
+        bg.appendChild(orb);
+    }
+    for(let i = 0; i < 80; i++) {
+        const star = document.createElement("div");
+        star.className = "twinkle";
+        star.style.width = Math.random() * 5 + 2 + "px";
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        bg.appendChild(star);
+    }
+}
+
+buildBackground();
+
+/* add CSS blink keyframes global if missing */
+if (!document.querySelector('#dynamicBlink')) {
+    const styleSheet = document.createElement("style");
+    styleSheet.id = "dynamicBlink";
+    styleSheet.innerText = `@keyframes blinkEye { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } } .realistic-kitty svg ellipse { transform-origin: center; }`;
+    document.head.appendChild(styleSheet);
+}
+
+/* ensure that noCount limit: after 4 clicks noBtn hidden, also ensure it's exactly 4 press to vanish.
+   Additional safeguard: if someone clicks no after reaching display none, prevent */
+let noDisabled = false;
+const originalNoHandler = noBtn.click;
+noBtn.addEventListener("click", (e) => {
+    if (noCount >= MAX_NO_CLICKS) {
+        e.stopPropagation();
+        e.preventDefault();
+        noBtn.style.display = "none";
+        return false;
+    }
+});
+</script>
+</body>
+</html>
